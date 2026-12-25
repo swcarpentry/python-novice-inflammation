@@ -199,7 +199,7 @@ When two or more programs are connected in this way, they are called a "pipeline
 
 [postcondition]{#postcondition}
 :   A condition that a function (or other block of code) guarantees is true
-once it has finished running.
+once it has finished running, provided its preconditions were met at the start.
 Postconditions are often represented using [assertions](#assertion).
 
 [precondition]{#precondition}
