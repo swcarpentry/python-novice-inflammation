@@ -97,7 +97,8 @@ assertions fall into three categories:
   is something that must be true at the start of a function in order for it to work correctly.
 
 - A [postcondition](../learners/reference.md#postcondition)
-  is something that the function guarantees is true when it finishes.
+  is something that the function guarantees is true when it finishes, provided
+  its preconditions were met when it was called.
 
 - An [invariant](../learners/reference.md#invariant)
   is something that is always true at a particular point inside a piece of code.
