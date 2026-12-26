@@ -509,8 +509,6 @@ test_range_overlap()
 We get no output from `test_range_overlap()`,
 which means all the tests passed.
 
-:::::::::::::::::::::::::::::::::::::::  challenge
-
 ### Testing an inflammation calculation
 
 Earlier, we used `numpy.mean(data, axis=0)` to average across patients and
@@ -533,6 +531,7 @@ numpy.testing.assert_array_equal(daily_mean(measurements), [1, 3, 6])
 Using a non-square array helps catch an axis mix-up. Changing to `axis=1`
 would return two values, one per patient, and the test would fail.
 
+:::::::::::::::::::::::::::::::::::::::  challenge
 
 ## Pre- and Post-Conditions
 
