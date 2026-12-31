@@ -22,21 +22,24 @@ exercises: 0
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-At this point, we've seen that code can have Python make decisions about what it sees in our data. What if we want to convert some of our data, like taking a temperature in Fahrenheit and converting it to Celsius. We could write something like this for converting a single number
+Suppose we want to convert a temperature from Fahrenheit to Celsius.
+We'll use the suffixes `_f`, `_c`, and `_k` to show whether a temperature
+is in degrees Fahrenheit, degrees Celsius, or kelvins.
+For a single measurement we could write:
 
 ```python
-fahrenheit_val = 99
-celsius_val = ((fahrenheit_val - 32) * (5/9))
+first_temp_f = 99
+first_temp_c = (first_temp_f - 32) * (5/9)
 ```
 
-and for a second number we could just copy the line and rename the variables
+For a second measurement we could copy the calculation and change the variable names:
 
 ```python
-fahrenheit_val = 99
-celsius_val = ((fahrenheit_val - 32) * (5/9))
+first_temp_f = 99
+first_temp_c = (first_temp_f - 32) * (5/9)
 
-fahrenheit_val2 = 43
-celsius_val2 = ((fahrenheit_val2 - 32) * (5/9))
+second_temp_f = 43
+second_temp_c = (second_temp_f - 32) * (5/9)
 ```
 
 But we would be in trouble as soon as we had to do this more than a couple times.
@@ -44,22 +47,17 @@ Cutting and pasting it is going to make our code get very long and very repetiti
 very quickly.
 We'd like a way to package our code so that it is easier to reuse,
 a shorthand way of re-executing longer pieces of code. In Python we can use 'functions'.
-Let's start by defining a function `fahr_to_celsius` that converts temperatures
-from Fahrenheit to Celsius:
+Both functions below convert a temperature from Fahrenheit to Celsius.
+The first gives the result a name before returning it.
+The second returns the result of the calculation directly.
 
 ```python
 def explicit_fahr_to_celsius(temp_f):
-    # Assign the converted value to a variable
-    temp_c = ((temp_f - 32) * (5/9))
-    # Return the value of the new variable
-    return temp_f
+    temp_c = (temp_f - 32) * (5/9)
+    return temp_c
 
 def fahr_to_celsius(temp_f):
-    # Return converted value more efficiently using the return
-    # function without creating a new variable. This code does
-    # the same thing as the previous function but it is more explicit
-    # in explaining how the return command works.
-    return ((temp_f - 32) * (5/9))
+    return (temp_f - 32) * (5/9)
 ```
 
 ![](fig/python-function.svg){alt='Labeled parts of a Python function definition'}
@@ -109,7 +107,7 @@ we can also write the function to turn Celsius into kelvins:
 def celsius_to_kelvins(temp_c):
     return temp_c + 273.15
 
-print('freezing point of water in Kelvin:', celsius_to_kelvins(0.0))
+print('freezing point of water in kelvins:', celsius_to_kelvins(0.0))
 ```
 
 ```output
@@ -147,7 +145,7 @@ or the next person who reads it won't be able to understand what's going on.
 In composing our temperature conversion functions, we created variables inside of those functions,
 `temp_c`, `temp_f`, and `temp_k`.
 We refer to these variables as [local variables](../learners/reference.md#local-variable)
-because they no longer exist once the function is done executing.
+because these names are only available inside their respective functions.
 If we try to access their values outside of the function, we will encounter an error:
 
 ```python
@@ -168,26 +166,26 @@ after you have calculated it with `fahr_to_kelvins`,
 you can store the result of the function call in a variable:
 
 ```python
-temp_kelvins = fahr_to_kelvins(212.0)
-print('temperature in kelvins was:', temp_kelvins)
+boiling_temp_k = fahr_to_kelvins(212.0)
+print('temperature in kelvins was:', boiling_temp_k)
 ```
 
 ```output
 temperature in kelvins was: 373.15
 ```
 
-The variable `temp_kelvins`, being defined outside any function,
+The variable `boiling_temp_k`, being defined outside any function,
 is said to be [global](../learners/reference.md#global-variable).
 
 Inside a function, one can read the value of such global variables:
 
 ```python
 def print_temperatures():
-    print('temperature in Fahrenheit was:', temp_fahr)
-    print('temperature in kelvins was:', temp_kelvins)
+    print('temperature in Fahrenheit was:', boiling_temp_f)
+    print('temperature in kelvins was:', boiling_temp_k)
 
-temp_fahr = 212.0
-temp_kelvins = fahr_to_kelvins(temp_fahr)
+boiling_temp_f = 212.0
+boiling_temp_k = fahr_to_kelvins(boiling_temp_f)
 
 print_temperatures()
 ```
