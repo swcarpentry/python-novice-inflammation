@@ -435,9 +435,13 @@ print(numpy.max(data, axis=1).shape)
 (60,)
 ```
 
-The expression `(60,)` tells us we have an N×1 vector, so this is the maximum inflammation per day for each patients. 
+The shape `(60,)` means that the result is a one-dimensional array of 60 values,
+one maximum for each patient. For example, its first value is the maximum
+of the 40 daily measurements in `data[0, :]`.
 
-If we ask for the average across/down axis 0 (rows in our 2D example), we get:
+Now let's find the mean for each day. With `axis=0`, NumPy moves down the
+rows in each column, averaging the measurements of all 60 patients.
+This leaves one value for each of the 40 columns (days):
 
 ```python
 print(numpy.mean(data, axis=0))
@@ -462,7 +466,9 @@ print(numpy.mean(data, axis=0).shape)
 ```output
 (40,)
 ```
-Similarly, we can apply the `mean` function to axis 1 to get the patient's average inflammation over the duration of the study (60 values). 
+
+Similarly, we can use `axis=1` to average across the 40 days in each row.
+This gives us one mean for each patient (60 values).
 
 ```python
 print(numpy.mean(data, axis=1))
@@ -698,7 +704,9 @@ with NumPy.
 
 The `numpy.diff()` function takes an array and returns the differences
 between two successive values. Let's use it to examine the changes
-each day across the first week of patient 3 from our inflammation dataset.
+each day across the first week for the fourth patient in our dataset.
+Since we count from zero, this patient has row index 3. The slice `:7`
+selects the first seven days (columns 0 through 6).
 
 ```python
 patient3_week1 = data[3, :7]
