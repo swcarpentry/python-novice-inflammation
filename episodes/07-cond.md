@@ -152,6 +152,57 @@ the value `False`, while `-1 < 0` returns the value `True`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+## Membership and Identity Operators
+
+In addition to comparison operators (`>`, `<`, `==`, `!=`, `>=`, `<=`), Python provides
+membership and identity operators that also evaluate to `True` or `False`:
+
+- **Membership operators (`in`, `not in`)** test whether a value is found inside a sequence
+  such as a string or a list:
+
+```python
+vowels = 'aeiou'
+print("'a' in vowels:", 'a' in vowels)
+print("'z' not in vowels:", 'z' not in vowels)
+print('3 in [1, 2, 3]:', 3 in [1, 2, 3])
+```
+
+```output
+'a' in vowels: True
+'z' not in vowels: True
+3 in [1, 2, 3]: True
+```
+
+- **Identity operators (`is`, `is not`)** test whether two variables refer to the exact same
+  object in memory, whereas `==` tests whether their values are equal. As we saw when copying
+  lists, two lists with identical contents can still be distinct objects in memory:
+
+```python
+x = [10, 12.5, 'Unknown']
+y = [10, 12.5, 'Unknown']
+z = x
+
+print('x == y:', x == y)
+print('x is y:', x is y)
+print('x is z:', x is z)
+print('x is not y:', x is not y)
+```
+
+```output
+x == y: True
+x is y: False
+x is z: True
+x is not y: True
+```
+
+Use `==` and `!=` to compare values (such as numbers, strings, and lists), and reserve `is`
+and `is not` for checking object identity—most commonly against `None` (for example,
+`if value is None:`).
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 ## Checking our Data
 
 Now that we've seen how conditionals work,
@@ -564,7 +615,7 @@ print('The number of vowels in this string is ' + str(count))
 
 - Use `if condition` to start a conditional statement, `elif condition` to provide additional tests, and `else` to provide a default.
 - The bodies of the branches of conditional statements must be indented.
-- Use `==` to test for equality.
+- Use `==` to test for value equality, `in` / `not in` to test membership in a sequence, and `is` / `is not` to test object identity.
 - `X and Y` is only true if both `X` and `Y` are true.
 - `X or Y` is true if either `X` or `Y`, or both, are true.
 - Zero, the empty string, and the empty list are considered false; all other numbers, strings, and lists are considered true.
